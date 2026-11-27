@@ -1,0 +1,44 @@
+[project]
+name = "llmdb"
+version = "0.1.0"
+description = "MVCC for LLM parametric memory via Adapter-Stack Versioning (frozen base + versioned LoRA stack)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "peft>=0.22.0",
+    "torch>=2.15.0",
+    "transformers>=5.24.1",
+]
+
+[project.optional-dependencies]
+# Model training and inference
+ml = [
+    "torch>=2.4",
+    "transformers>=4.45",
+    "peft>=0.13",
+    "accelerate>=1.0",
+    "datasets>=3.0",
+]
+
+[project.scripts]
+llmdb = "llmdb.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llmdb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
